@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeNet's — Регистрация</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #000000;
+            --white: #FFFFFF;
+            --gray-light: #f5f5f5;
+            --gray-border: #e0e0e0;
+            --gray-text: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+            color: var(--black);
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--gray-text);
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .phone-input-container {
+            display: flex;
+            border: 1px solid var(--gray-border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .country-code {
+            padding: 12px 15px;
+            background: var(--gray-light);
+            font-size: 16px;
+            border-right: 1px solid var(--gray-border);
+        }
+
+        .phone-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--gray-border);
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .btn-primary {
+            background-color: var(--black);
+            color: var(--white);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 12px;
+            color: var(--gray-text);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="logo">MeNet's</h1>
+        <h2 class="title">Создать аккаунт</h2>
+        <p class="subtitle">Введите номер телефона и пароль</p>
+
+        <div class="input-group">
+            <label class="input-label">Номер телефона</label>
+            <div class="phone-input-container">
+                <div class="country-code">+7</div>
+                <input 
+                    type="tel" 
+                    class="phone-input" 
+                    placeholder="" 
+                    id="phoneInput"
+                    maxlength="10"
+                    oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                >
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label class="input-label">Пароль</label>
+            <input 
+                type="password" 
+                class="password-input" 
+                placeholder="Не менее 8 символов" 
+                id="passwordInput"
+                minlength="8"
+            >
+        </div>
+
+        <button class="btn btn-primary" id="continueBtn">Продолжить</button>
+        <div class="footer">© 2024 MeNet's</div>
+    </div>
+
+    <script>
+        document.getElementById('continueBtn').addEventListener('click', function() {
+            const phone = document.getElementById('phoneInput').value;
+            const password = document.getElementById('passwordInput').value;
+
+            if (!phone || phone.length < 10) {
+                alert("Номер должен содержать 10 цифр!");
+                return;
+            }
+
+            if (!password || password.length < 8) {
+                alert("Пароль должен содержать минимум 8 символов!");
+                return;
+            }
+
+            alert(`Регистрация успешна!\nНомер: +7${phone}`);
+            // Здесь будет переход на следующий экран
+        });
+    </script>
+</body>
+</html>
